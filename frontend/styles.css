@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Verdant Credit Analytics — Deep Forest Green & Charcoal Design System
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #050a08;
+  --bg-forest-deep: #091711;
+  --bg-forest-card: rgba(13, 30, 22, 0.78);
+  --bg-charcoal: #101613;
+  --bg-olive-tint: rgba(25, 44, 34, 0.55);
+  --border-subtle: rgba(148, 176, 162, 0.14);
+  --border-emerald: rgba(52, 211, 153, 0.32);
+  --text-offwhite: #f2f6f3;
+  --text-sage: #9cb5a8;
+  --text-muted: #6e857a;
+  --emerald-accent: #10b981;
+  --emerald-soft: #34d399;
+  --amber-warn: #f59e0b;
+  --rose-risk: #f43f5e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-offwhite);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient Animated Mesh Background */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(16, 85, 55, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 85% 25%, rgba(18, 55, 38, 0.25), transparent 65%),
+    radial-gradient(ellipse 70% 60% at 50% 90%, rgba(12, 38, 27, 0.30), transparent 65%),
+    linear-gradient(180deg, #040806 0%, #07120d 50%, #050a08 100%);
+  animation: ambientShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambientShift {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  100% { filter: hue-rotate(6deg) brightness(1.06); }
+}
+
+/* Layered Glass Panels & Subtle 3D Depth */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(16, 34, 26, 0.82), rgba(10, 20, 15, 0.88));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-emerald);
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(16, 185, 129, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle 3D Floating Hero Cards */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.float-3d-card {
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-6deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.float-3d-card:hover {
+  transform: rotateX(0deg) rotateY(0deg) translateY(-6px);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: rotateX(4deg) rotateY(-5deg) translateY(0px); }
+  50% { transform: rotateX(2deg) rotateY(-2deg) translateY(-8px); }
+}
+
+/* Hero Video & Fallback Zoom */
+.hero-media-zoom {
+  animation: slowKenBurns 26s ease-in-out infinite alternate;
+}
+
+@keyframes slowKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.07) translate(-1%, -1%); }
+}
+
+/* Typing Cursor Effect */
+.typing-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background-color: var(--emerald-soft);
+  animation: blinkCursor 1s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scroll Reveal */
+.fade-section {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation Pills */
+.nav-pill {
+  color: var(--text-sage);
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.nav-pill:hover {
+  color: var(--text-offwhite);
+  background: rgba(25, 48, 36, 0.55);
+  border-color: var(--border-subtle);
+}
+
+.nav-pill.active {
+  color: #ecfdf5;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(11, 59, 40, 0.72));
+  border-color: var(--border-emerald);
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.14);
+}
+
+/* Buttons */
+.btn-emerald {
+  background: linear-gradient(135deg, #0f5138, #14734f);
+  color: #f3faf6;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.16);
+  transition: all 0.24s ease;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  background: linear-gradient(135deg, #146a49, #188c60);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+}
+
+.btn-emerald:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: rgba(18, 32, 25, 0.65);
+  color: var(--text-sage);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--text-offwhite);
+  border-color: var(--border-emerald);
+  background: rgba(23, 44, 34, 0.85);
+}
+
+/* Form Controls */
+.fintech-input {
+  width: 100%;
+  background: rgba(8, 17, 13, 0.85);
+  color: var(--text-offwhite);
+  border: 1px solid rgba(148, 176, 162, 0.2);
+  border-radius: 0.65rem;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fintech-input:focus {
+  outline: none;
+  border-color: var(--emerald-soft);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.fintech-input option {
+  background-color: #0b1913;
+  color: #f2f6f3;
+}
+
+/* Range Sliders */
+input[type="range"].emerald-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(148, 176, 162, 0.2);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].emerald-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--emerald-soft);
+  border: 2px solid #06130d;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+}
+
+/* Tooltip Popover */
+.info-tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-tip-box {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  z-index: 40;
+  background: #0a1812;
+  color: #e4ede8;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+.info-tip-wrap:hover .info-tip-box,
+.info-tip-wrap:focus-within .info-tip-box,
+.info-tip-wrap.open .info-tip-box {
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060e0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b382a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #27523d;
+}
+
+/* Interactive 50-State US Map */
+.us-state-path {
+  stroke: #07120d;
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.25s ease, stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.us-state-path:hover {
+  stroke: #ecfdf5;
+  stroke-width: 2;
+  filter: brightness(1.18);
+}
+
+.us-state-path.selected {
+  stroke: #34d399;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.55)) brightness(1.15);
+}
+
+/* Simulator Circular Risk Donut */
+.sim-donut-progress {
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+}
+
+/* FAQ Accordion Smooth Expand */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-body.open {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
